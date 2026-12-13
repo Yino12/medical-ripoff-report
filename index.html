@@ -227,7 +227,7 @@ a{color:#0F4C5C}a:hover{color:#0A3440}
         <h2 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 22px; color: #0F4C5C">Share your experience</h2>
         <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3A4A52">We review every report before it goes live. Your email is never shown.</p>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Who is your report about?<select id="report-type" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 44px"><option value="patients">Patients</option><option value="vendors">Vendors</option><option value="bill-collectors">Bill collectors</option><option value="general">General grievances</option></select></label>
-        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">What happened?<select style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 44px"><option>Malpractice</option><option>Bad surgery</option><option>Misdiagnosis</option><option>Wrong hospital referral</option><option>Billing or payment fraud</option><option>Fraud against a vendor or supplier</option><option>Debt collection practices</option><option>Defective product or service</option><option>Medications</option><option>Poor treatment</option><option>Other</option></select></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">What happened?<select id="what-happened" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 44px"><option>Malpractice</option><option>Bad surgery</option><option>Misdiagnosis</option><option>Wrong hospital referral</option><option>Billing or payment fraud</option><option>Fraud against a vendor or supplier</option><option>Debt collection practices</option><option>Defective product or service</option><option>Medications</option><option>Poor treatment</option><option>Other</option></select></label>
         <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your rating<span style="color: #B45309; font-size: 26px; letter-spacing: 4px" aria-label="Choose 1 to 5 stars">☆☆☆☆☆</span></div>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Title<input type="text" placeholder="Sum up what happened in one sentence" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 24px"></label>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your experience<textarea rows="5" placeholder="Tell us what happened, when, and how it affected you. Don’t include diagnoses or other people’s details." style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; font-family: Inter, sans-serif"></textarea></label>
@@ -441,6 +441,21 @@ document.addEventListener('click',e=>{const b=e.target.closest('.gal button,.ev-
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lbx.classList.remove('on');});
 
 document.addEventListener('click',e=>{const a=e.target.closest('[data-type]');if(!a)return;const s=document.getElementById('report-type');if(s)s.value=a.dataset.type;document.querySelectorAll('.rtype-chips a').forEach(x=>x.classList.toggle('on',x.dataset.type===a.dataset.type));if(a.closest('nav')||a.closest('.rtype-chips')){e.preventDefault();location.hash='report-types';const t=document.getElementById('type-'+a.dataset.type);if(t){t.style.borderColor='#C2410C';setTimeout(()=>t.style.borderColor='',1500);}}});
+
+(function(){
+const W={
+ 'patients':['Malpractice','Bad surgery','Misdiagnosis','Wrong hospital referral','Medication errors','Risks or consent not explained','Privacy or medical records','Surprise or unexplained charges','Rude or dismissive treatment','Long waits or no follow-up','Other'],
+ 'vendors':['Unpaid invoices','Breach of contract','Fake or cancelled orders','Kickback or bribe request','Equipment or supplies not returned','Defective product or service','Wrong or late lab results','Pharmacy errors','Other'],
+ 'bill-collectors':['Harassment or threats','Debt already paid','Wrong or inflated amount','Debt that is not mine','Insurance should have paid','Billing records refused','Credit report errors','Other'],
+ 'general':['Malpractice','Bad surgery','Wrong hospital referral','Billing or payment fraud','Fraud against a vendor or supplier','Insurance fraud','Privacy breach','Unethical or unprofessional conduct','Other']
+};
+const t=document.getElementById('report-type'),w=document.getElementById('what-happened');
+if(!t||!w)return;
+function fill(){const l=W[t.value]||W.general;w.innerHTML=l.map(x=>'<option>'+x+'</option>').join('');}
+t.addEventListener('change',fill);
+document.addEventListener('click',e=>{if(e.target.closest('[data-type]'))setTimeout(fill,0);});
+fill();
+})();
 route();
 }
 </script>
