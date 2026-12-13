@@ -65,6 +65,21 @@ a{color:#0F4C5C}a:hover{color:#0A3440}
 .qs .rtype-chips a.on,.qs .rtype-chips a:hover{background:#0F4C5C;color:#FFFFFF;border-color:#0F4C5C}
 .qs-lead{flex:1 1 100%;color:#4A5A62;font-size:12px;margin-bottom:2px}
 @media(max-width:600px){.qs-text{border-left:0;border-top:1px solid #E5E5E5}}
+
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.f-row{grid-template-columns:1fr}}
+.f-hint{font-size:12px;font-weight:400;color:#4A5A62;line-height:1.4}
+.f-opt{font-weight:400;color:#4A5A62;font-size:13px}
+.f-map{border-radius:10px;overflow:hidden;border:1px solid #CFC4B6;height:160px}.f-map iframe{width:100%;height:100%;border:0}
+.f-stars{display:flex;gap:4px}.f-stars button{background:none;border:0;padding:0 2px;font-size:28px;line-height:1;color:#B45309;cursor:pointer}
+.f-drop{display:flex;gap:12px;align-items:center;border:2px dashed #CFC4B6;border-radius:12px;padding:14px;background:#FBF5EE;color:#0F4C5C;cursor:pointer;font-weight:400;font-size:13px;line-height:1.4}
+.f-drop:hover{border-color:#C2410C}.f-drop strong{font-size:14px;color:#0F4C5C}
+.f-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.f-th{position:relative;display:flex;flex-direction:column;gap:4px}
+.f-th .im{height:80px;border-radius:8px;background:#EADFD2 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-weight:700;color:#9A3412;font-size:13px}
+.f-th input{font-size:12px;padding:5px 6px;border:1px solid #CFC4B6;border-radius:6px;width:100%;box-sizing:border-box;font-family:Inter,sans-serif}
+.f-th button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:99px;border:0;background:rgba(10,52,64,.8);color:#fff;cursor:pointer;font-size:14px;line-height:1}
+.f-done{background:#DDEFEA;color:#0A3440;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -240,13 +255,27 @@ a{color:#0F4C5C}a:hover{color:#0A3440}
         <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3A4A52">We review every report before it goes live. Your email is never shown.</p>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Who is your report about?<select id="report-type" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 44px"><option value="patients">Patients</option><option value="vendors">Vendors</option><option value="bill-collectors">Bill collectors</option><option value="general">General grievances</option></select></label>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">What happened?<select id="what-happened" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 44px"><option>Malpractice</option><option>Bad surgery</option><option>Misdiagnosis</option><option>Wrong hospital referral</option><option>Billing or payment fraud</option><option>Fraud against a vendor or supplier</option><option>Debt collection practices</option><option>Defective product or service</option><option>Medications</option><option>Poor treatment</option><option>Other</option></select></label>
-        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your rating<span style="color: #B45309; font-size: 26px; letter-spacing: 4px" aria-label="Choose 1 to 5 stars">☆☆☆☆☆</span></div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Doctor, clinic or business<input id="f-who" type="text" placeholder="e.g. Dr. Last Name or Clinic name" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px"></label>
+        <div class="f-row">
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Specialty<select id="f-spec" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 44px"><option>Not sure / not a doctor</option><option>Plastic surgery</option><option>Family medicine</option><option>Internal medicine</option><option>Emergency medicine</option><option>General surgery</option><option>Orthopedics</option><option>Cardiology</option><option>Dermatology</option><option>OB/GYN</option><option>Pediatrics</option><option>Dentistry</option><option>Psychiatry</option><option>Anesthesiology</option><option>Radiology</option><option>Other</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">When did it happen?<input id="f-when" type="month" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px"></label>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Where did it happen?<input id="f-where" type="text" placeholder="Clinic address, or city and ZIP (e.g. Wilshire Blvd, Los Angeles, CA)" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px"><span class="f-hint">This shows on the map in your report. Use the clinic or office address, never your home.</span></label>
+        <div id="f-map" class="f-map" hidden><iframe title="Location preview" loading="lazy"></iframe></div>
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your rating<span id="f-stars" class="f-stars" role="radiogroup" aria-label="Choose 1 to 5 stars"><button type="button" data-v="1" aria-label="1 star">☆</button><button type="button" data-v="2" aria-label="2 stars">☆</button><button type="button" data-v="3" aria-label="3 stars">☆</button><button type="button" data-v="4" aria-label="4 stars">☆</button><button type="button" data-v="5" aria-label="5 stars">☆</button></span></div>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Title<input type="text" placeholder="Sum up what happened in one sentence" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 24px"></label>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your experience<textarea id="experience" rows="5" placeholder="Tell us what happened, when, and how it affected you. Don’t include diagnoses or other people’s details." style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; font-family: Inter, sans-serif"></textarea></label>
+        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Evidence photos or documents <span class="f-opt">(optional, up to 6)</span>
+          <label class="f-drop" for="f-files"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/><path d="M12 4v12M7 9l5-5 5 5"/></svg><span><strong>Add photos or PDFs</strong><br>Invoices, receipts, consent forms, photos of the place. JPG, PNG or PDF.</span></label>
+          <input id="f-files" type="file" accept="image/*,application/pdf" multiple hidden>
+          <div id="f-thumbs" class="f-thumbs"></div>
+          <span class="f-hint">Cover names, faces, ID numbers and other people's details. Our team also checks every file before it goes live.</span>
+        </div>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Name or nickname<input type="text" placeholder="e.g. Laura M." style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px"></label>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Email (never shown)<input type="email" placeholder="you@email.com" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px"></label>
         <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #3A4A52"><input type="checkbox" style="width: 20px; height: 20px; margin: 0">I confirm this is my own experience and I accept the terms of use.</label>
-        <button type="button" style="background: #C2410C; color: #FFFFFF; border: 0; border-radius: 10px; padding: 14px; font-size: 16px; font-weight: 600; min-height: 48px">Submit for review</button>
+        <button id="f-submit" type="button" style="background: #C2410C; color: #FFFFFF; border: 0; border-radius: 10px; padding: 14px; font-size: 16px; font-weight: 600; min-height: 48px">Submit for review</button>
+        <div id="f-done" class="f-done" hidden><strong>Thanks, your report was sent for review.</strong> This is a demo: on the live site it goes to the moderator by email, with your photos, and is published once approved.</div>
       </form>
     </div>
   </div>
@@ -465,6 +494,24 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-type]');if
 const t=$('report-type');if(t)t.addEventListener('change',()=>setType(t.value));
 const f=$('quick-start');if(f)f.addEventListener('submit',e=>{e.preventDefault();setType(cur);const w=$('what-happened');if(w)w.value=$('qs-topic').value;const x=$('experience'),q=$('qs-text').value.trim();if(x&&q)x.value=q;location.hash='formulario';setTimeout(()=>{if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length);}},300);});
 setType('patients');
+})();
+
+(function(){
+const $=id=>document.getElementById(id);
+const st=$('f-stars');let rating=0;
+if(st){const paint=v=>st.querySelectorAll('button').forEach(b=>b.textContent=(+b.dataset.v<=v)?'★':'☆');
+ st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rating=+b.dataset.v;paint(rating);});}
+const wh=$('f-where'),mp=$('f-map');
+if(wh&&mp){wh.addEventListener('change',()=>{const q=wh.value.trim();if(!q){mp.hidden=true;return;}mp.querySelector('iframe').src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=14&output=embed';mp.hidden=false;});}
+const fi=$('f-files'),th=$('f-thumbs');let files=[];
+function draw(){th.innerHTML='';files.forEach((f,i)=>{const d=document.createElement('div');d.className='f-th';const im=document.createElement('div');im.className='im';
+ if(f.type.startsWith('image/')){im.style.backgroundImage='url('+URL.createObjectURL(f)+')';}else{im.textContent='PDF';}
+ const c=document.createElement('input');c.placeholder='Caption';c.setAttribute('aria-label','Caption for '+f.name);
+ const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Remove '+f.name);x.onclick=()=>{files.splice(i,1);draw();};
+ d.append(im,c,x);th.append(d);});}
+if(fi&&th){fi.addEventListener('change',()=>{files=files.concat([...fi.files]).slice(0,6);fi.value='';draw();});}
+const sb=$('f-submit'),dn=$('f-done');
+if(sb&&dn){sb.addEventListener('click',()=>{dn.hidden=false;dn.scrollIntoView({behavior:'smooth',block:'nearest'});});}
 })();
 route();
 }
