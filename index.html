@@ -107,6 +107,81 @@ a{color:#0F4C5C}a:hover{color:#0A3440}
 .qs-f .cs-btn,.qs .qs-f .cs-btn{border:0;border-radius:0;padding:4px 0;min-height:32px;font-size:16px;font-weight:400;color:#1C2B33;background:transparent;box-shadow:none}
 .qs-f .cs-btn:focus-visible{box-shadow:0 2px 0 #C2410C;border-radius:0}
 .qs-f .cs.open .cs-btn{box-shadow:none}
+
+/* Mobile (v12) */
+@media (max-width:640px){
+  [style*="max-width: 1200px"]{padding-left:16px!important;padding-right:16px!important}
+  /* header: logo + CTA on one row, nav scrolls sideways */
+  header>div{position:relative;padding-top:10px!important;padding-bottom:6px!important;gap:6px!important}
+  header>div>a:first-child svg{height:40px;width:auto}
+  header nav{width:100%;flex-wrap:nowrap!important;overflow-x:auto;gap:18px!important;font-size:14px!important;padding:4px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  header nav::-webkit-scrollbar{display:none}
+  header nav a{white-space:nowrap;flex:0 0 auto}
+  header nav a[href="#formulario"]{position:absolute;top:13px;right:16px;padding:9px 12px!important;font-size:13px;border-radius:9px!important}
+  /* hero */
+  section>div[style*="padding: 96px"]{padding-top:36px!important;padding-bottom:32px!important;gap:14px!important}
+  section h1[style*="font-size: 44px"]{font-size:30px!important;line-height:1.18!important}
+  section div[style*="padding: 96px"]>p{font-size:16px!important}
+  .qs{padding:10px;gap:8px}
+  .qs .rtype-chips{gap:6px;padding:2px 4px 10px}
+  .qs .rtype-chips a{padding:7px 11px;font-size:13px}
+  .qs button{flex:1 1 100%;padding:13px 16px}
+  /* section titles and spacing */
+  h2[style*="font-size: 28px"]{font-size:23px!important;line-height:1.2}
+  #report-types{padding-top:36px!important}
+  section[style*="padding: 40px 24px 24px"]{padding-top:32px!important;gap:16px!important}
+  /* report type cards: 2 columns */
+  .rtype-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .rtype{padding:14px;gap:10px;border-radius:14px}
+  .rtype .ic{width:40px;height:40px;border-radius:10px}
+  .rtype .ic svg{width:20px;height:20px}
+  .rtype strong{font-size:15px;line-height:1.25}
+  .rtype span span{font-size:12.5px;line-height:1.4}
+  .rtype .go{font-size:13px}
+  /* topic cards: 2 compact columns */
+  div[style*="minmax(220px, 1fr)"]{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  div[style*="minmax(220px, 1fr)"]>a{padding:12px!important;flex-direction:column;align-items:flex-start!important;gap:8px!important}
+  div[style*="minmax(220px, 1fr)"]>a>span:first-child{width:38px!important;height:38px!important;border-radius:10px!important}
+  div[style*="minmax(220px, 1fr)"]>a>span:first-child svg{width:19px;height:19px}
+  div[style*="minmax(220px, 1fr)"] strong{font-size:14px;line-height:1.25}
+  div[style*="minmax(220px, 1fr)"] strong+span{font-size:12px!important;line-height:1.35;display:block;margin-top:2px}
+  /* reviews */
+  .rv{padding:12px;gap:12px}
+  .ev-thumb{aspect-ratio:16/9}
+  .rv-body h3,.rv-body h2{font-size:17px!important;line-height:1.3}
+  .rv-body p{font-size:14.5px!important}
+  /* how it works + side boxes */
+  div[style*="minmax(260px, 1fr)"]{gap:10px!important}
+  div[style*="minmax(260px, 1fr)"]>div{padding:16px!important}
+  section[style*="padding: 32px 24px 56px"]{padding-bottom:40px!important}
+  footer>div{padding-top:24px!important;padding-bottom:28px!important;gap:16px!important}
+  /* doctor profile and report pages */
+  [style*="padding: 32px 24px 56px"]{padding-top:18px!important;gap:16px!important}
+  [style*="max-width: 1200px"]>div[style*="font-size: 14px; color: #4A5A62"]{font-size:12.5px!important;line-height:1.5}
+  section[style*="padding: 28px"]{padding:18px!important;gap:16px!important}
+  section[style*="padding: 28px"]>div{gap:14px!important;align-items:flex-start!important}
+  div[style*="width: 80px; height: 80px"]{width:56px!important;height:56px!important;font-size:20px!important;flex:0 0 56px}
+  h1[style*="font-size: 30px"],h1[style*="font-size:30px"]{font-size:24px!important;line-height:1.2!important}
+  section[style*="padding: 28px"] div[style*="font-size: 15px"]{font-size:14px!important}
+  section[style*="padding: 28px"]>a{flex:1 1 100%;text-align:center;padding:13px 16px!important}
+  .card{padding:16px;gap:12px;border-radius:14px}
+  .card p[style*="font-size:16px"]{font-size:15.5px!important;line-height:1.6!important}
+  .map{height:240px}
+  .ev-feat img{max-height:300px}
+  .gal{grid-template-columns:1fr 1fr;gap:8px}
+  /* form */
+  #formulario{padding:16px!important;gap:12px!important}
+  #formulario h2{font-size:20px!important}
+  /* 16px text in fields so iPhone does not zoom in when typing */
+  input:not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select,.cs-btn{font-size:16px!important}
+  .f-th input{font-size:16px!important}
+  .f-drop{padding:12px}
+}
+@media (max-width:370px){
+  section h1[style*="font-size: 44px"]{font-size:27px!important}
+  header>div>a:first-child svg{height:36px}
+  header nav a[href="#formulario"]{top:11px;padding:8px 10px!important;font-size:12.5px}
+}
 </style>
 </head>
 <body>
