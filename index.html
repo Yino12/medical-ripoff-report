@@ -54,6 +54,17 @@ a{color:#0F4C5C}a:hover{color:#0A3440}
 .rtype strong{display:block;font-family:Montserrat,sans-serif;font-size:19px;color:#0F4C5C;margin-bottom:4px}
 .rtype span span{font-size:14px;line-height:1.45;color:#4A5A62}
 .rtype .go{margin-top:auto;font-weight:600;color:#C2410C;font-size:14px}
+
+.qs{display:flex;flex-wrap:wrap;gap:12px;background:#FFFFFF;padding:12px;border-radius:14px;max-width:860px;align-items:stretch}
+.qs-f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#4A5A62;padding:4px 8px}
+.qs-topic{flex:1 1 200px}.qs-text{flex:2 1 280px;border-left:1px solid #E5E5E5}
+.qs-f select,.qs-f input{border:0;font-size:16px;color:#1C2B33;outline:none;padding:4px 0;background:transparent;font-family:Inter,sans-serif}
+.qs button{flex:0 0 auto;background:#C2410C;color:#FFFFFF;border:0;border-radius:10px;padding:14px 24px;font-size:16px;font-weight:600;min-height:48px;cursor:pointer}
+.qs .rtype-chips{flex:1 1 100%;padding:4px 8px 10px;border-bottom:1px solid #E5E5E5;align-items:center}
+.qs .rtype-chips a{color:#0F4C5C;border:1px solid #B9D7CF;background:#F4FAF8}
+.qs .rtype-chips a.on,.qs .rtype-chips a:hover{background:#0F4C5C;color:#FFFFFF;border-color:#0F4C5C}
+.qs-lead{flex:1 1 100%;color:#4A5A62;font-size:12px;margin-bottom:2px}
+@media(max-width:600px){.qs-text{border-left:0;border-top:1px solid #E5E5E5}}
 </style>
 </head>
 <body>
@@ -78,11 +89,12 @@ a{color:#0F4C5C}a:hover{color:#0A3440}
     <div style="position: relative; max-width: 1200px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 20px">
       <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 44px; line-height: 1.15; max-width: 760px">What happened to you with a doctor can protect the next patient</h1>
       <p style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 680px; color: #D7ECEA">Report a doctor, a vendor, a bill collector or any other healthcare grievance, from malpractice and bad surgeries to unpaid suppliers, or read what others went through. We review every report before it goes live.</p>
-      <div class="rtype-chips" role="group" aria-label="Who is your report about?"><a href="#type-patients" data-type="patients" class=on>Patients</a><a href="#type-vendors" data-type="vendors">Vendors</a><a href="#type-bill-collectors" data-type="bill-collectors">Bill collectors</a><a href="#type-general" data-type="general">General grievances</a></div>
-      <form style="display: flex; flex-wrap: wrap; gap: 12px; background: #FFFFFF; padding: 12px; border-radius: 14px; max-width: 860px">
-        <label style="flex: 2 1 260px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #4A5A62; padding: 4px 8px">Doctor, clinic, vendor or collector<input type="text" placeholder="e.g. Dr. Last Name, a lab, a collection agency" style="border: 0; font-size: 16px; color: #1C2B33; outline: none; padding: 4px 0"></label>
-        <label style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #4A5A62; padding: 4px 8px; border-left: 1px solid #E5E5E5">City<input type="text" placeholder="e.g. Los Angeles, CA" style="border: 0; font-size: 16px; color: #1C2B33; outline: none; padding: 4px 0"></label>
-        <button type="button" style="flex: 0 0 auto; background: #C2410C; color: #FFFFFF; border: 0; border-radius: 10px; padding: 14px 28px; font-size: 16px; font-weight: 600; min-height: 48px">Search</button>
+      
+      <form id="quick-start" class="qs">
+        <div class="rtype-chips" role="group" aria-label="Who is your report about?"><span class="qs-lead">Who is your report about?</span><a href="#type-patients" data-type="patients" class=on>Patients</a><a href="#type-vendors" data-type="vendors">Vendors</a><a href="#type-bill-collectors" data-type="bill-collectors">Bill collectors</a><a href="#type-general" data-type="general">General grievances</a></div>
+        <label class="qs-f qs-topic">What happened?<select id="qs-topic"></select></label>
+        <label class="qs-f qs-text">Describe the problem<input id="qs-text" type="text" placeholder="e.g. The clinic charged me twice for the same surgery"></label>
+        <button type="submit">Share my experience</button>
       </form>
     </div>
   </section>
@@ -230,7 +242,7 @@ a{color:#0F4C5C}a:hover{color:#0A3440}
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">What happened?<select id="what-happened" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 44px"><option>Malpractice</option><option>Bad surgery</option><option>Misdiagnosis</option><option>Wrong hospital referral</option><option>Billing or payment fraud</option><option>Fraud against a vendor or supplier</option><option>Debt collection practices</option><option>Defective product or service</option><option>Medications</option><option>Poor treatment</option><option>Other</option></select></label>
         <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your rating<span style="color: #B45309; font-size: 26px; letter-spacing: 4px" aria-label="Choose 1 to 5 stars">☆☆☆☆☆</span></div>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Title<input type="text" placeholder="Sum up what happened in one sentence" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 24px"></label>
-        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your experience<textarea rows="5" placeholder="Tell us what happened, when, and how it affected you. Don’t include diagnoses or other people’s details." style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; font-family: Inter, sans-serif"></textarea></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your experience<textarea id="experience" rows="5" placeholder="Tell us what happened, when, and how it affected you. Don’t include diagnoses or other people’s details." style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; font-family: Inter, sans-serif"></textarea></label>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Name or nickname<input type="text" placeholder="e.g. Laura M." style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px"></label>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Email (never shown)<input type="email" placeholder="you@email.com" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px"></label>
         <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #3A4A52"><input type="checkbox" style="width: 20px; height: 20px; margin: 0">I confirm this is my own experience and I accept the terms of use.</label>
@@ -440,21 +452,19 @@ document.addEventListener('click',e=>{const b=e.target.closest('.gal button,.ev-
  else if(e.target===lbx||e.target.closest('.lb button')){lbx.classList.remove('on');}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lbx.classList.remove('on');});
 
-document.addEventListener('click',e=>{const a=e.target.closest('[data-type]');if(!a)return;const s=document.getElementById('report-type');if(s)s.value=a.dataset.type;document.querySelectorAll('.rtype-chips a').forEach(x=>x.classList.toggle('on',x.dataset.type===a.dataset.type));if(a.closest('nav')||a.closest('.rtype-chips')){e.preventDefault();location.hash='report-types';const t=document.getElementById('type-'+a.dataset.type);if(t){t.style.borderColor='#C2410C';setTimeout(()=>t.style.borderColor='',1500);}}});
 
 (function(){
-const W={
- 'patients':['Malpractice','Bad surgery','Misdiagnosis','Wrong hospital referral','Medication errors','Risks or consent not explained','Privacy or medical records','Surprise or unexplained charges','Rude or dismissive treatment','Long waits or no follow-up','Other'],
- 'vendors':['Unpaid invoices','Breach of contract','Fake or cancelled orders','Kickback or bribe request','Equipment or supplies not returned','Defective product or service','Wrong or late lab results','Pharmacy errors','Other'],
- 'bill-collectors':['Harassment or threats','Debt already paid','Wrong or inflated amount','Debt that is not mine','Insurance should have paid','Billing records refused','Credit report errors','Other'],
- 'general':['Malpractice','Bad surgery','Wrong hospital referral','Billing or payment fraud','Fraud against a vendor or supplier','Insurance fraud','Privacy breach','Unethical or unprofessional conduct','Other']
-};
-const t=document.getElementById('report-type'),w=document.getElementById('what-happened');
-if(!t||!w)return;
-function fill(){const l=W[t.value]||W.general;w.innerHTML=l.map(x=>'<option>'+x+'</option>').join('');}
-t.addEventListener('change',fill);
-document.addEventListener('click',e=>{if(e.target.closest('[data-type]'))setTimeout(fill,0);});
-fill();
+const W={"patients": ["Malpractice", "Bad surgery", "Misdiagnosis", "Wrong hospital referral", "Medication errors", "Risks or consent not explained", "Privacy or medical records", "Surprise or unexplained charges", "Rude or dismissive treatment", "Long waits or no follow-up", "Other"], "vendors": ["Unpaid invoices", "Breach of contract", "Fake or cancelled orders", "Kickback or bribe request", "Equipment or supplies not returned", "Defective product or service", "Wrong or late lab results", "Pharmacy errors", "Other"], "bill-collectors": ["Harassment or threats", "Debt already paid", "Wrong or inflated amount", "Debt that is not mine", "Insurance should have paid", "Billing records refused", "Credit report errors", "Other"], "general": ["Malpractice", "Bad surgery", "Wrong hospital referral", "Billing or payment fraud", "Fraud against a vendor or supplier", "Insurance fraud", "Privacy breach", "Unethical or unprofessional conduct", "Other"]};
+const $=id=>document.getElementById(id);
+let cur='patients';
+function opts(sel,k){if(sel)sel.innerHTML=(W[k]||W.general).map(x=>'<option>'+x+'</option>').join('');}
+function setType(k){cur=k;const t=$('report-type');if(t)t.value=k;opts($('what-happened'),k);opts($('qs-topic'),k);document.querySelectorAll('.rtype-chips a').forEach(x=>x.classList.toggle('on',x.dataset.type===k));}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-type]');if(!a)return;setType(a.dataset.type);
+ if(a.closest('.rtype-chips')){e.preventDefault();return;}
+ if(a.closest('nav')){e.preventDefault();location.hash='report-types';const t=$('type-'+a.dataset.type);if(t){t.style.borderColor='#C2410C';setTimeout(()=>t.style.borderColor='',1500);}}});
+const t=$('report-type');if(t)t.addEventListener('change',()=>setType(t.value));
+const f=$('quick-start');if(f)f.addEventListener('submit',e=>{e.preventDefault();setType(cur);const w=$('what-happened');if(w)w.value=$('qs-topic').value;const x=$('experience'),q=$('qs-text').value.trim();if(x&&q)x.value=q;location.hash='formulario';setTimeout(()=>{if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length);}},300);});
+setType('patients');
 })();
 route();
 }
