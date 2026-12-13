@@ -258,7 +258,7 @@ a{color:#0F4C5C}a:hover{color:#0A3440}
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Doctor, clinic or business<input id="f-who" type="text" placeholder="e.g. Dr. Last Name or Clinic name" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px"></label>
         <div class="f-row">
           <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Specialty<select id="f-spec" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 44px"><option>Not sure / not a doctor</option><option>Plastic surgery</option><option>Family medicine</option><option>Internal medicine</option><option>Emergency medicine</option><option>General surgery</option><option>Orthopedics</option><option>Cardiology</option><option>Dermatology</option><option>OB/GYN</option><option>Pediatrics</option><option>Dentistry</option><option>Psychiatry</option><option>Anesthesiology</option><option>Radiology</option><option>Other</option></select></label>
-          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">When did it happen?<input id="f-when" type="month" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px"></label>
+          <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">When did it happen?<input id="f-when" type="date" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px"></label>
         </div>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Where did it happen?<input id="f-where" type="text" placeholder="Clinic address, or city and ZIP (e.g. Wilshire Blvd, Los Angeles, CA)" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px"><span class="f-hint">This shows on the map in your report. Use the clinic or office address, never your home.</span></label>
         <div id="f-map" class="f-map" hidden><iframe title="Location preview" loading="lazy"></iframe></div>
@@ -501,6 +501,7 @@ const $=id=>document.getElementById(id);
 const st=$('f-stars');let rating=0;
 if(st){const paint=v=>st.querySelectorAll('button').forEach(b=>b.textContent=(+b.dataset.v<=v)?'★':'☆');
  st.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rating=+b.dataset.v;paint(rating);});}
+const fw=$('f-when');if(fw){const t=new Date(),pad=n=>String(n).padStart(2,'0'),today=t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());fw.value=today;fw.max=today;}
 const wh=$('f-where'),mp=$('f-map');
 if(wh&&mp){wh.addEventListener('change',()=>{const q=wh.value.trim();if(!q){mp.hidden=true;return;}mp.querySelector('iframe').src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=14&output=embed';mp.hidden=false;});}
 const fi=$('f-files'),th=$('f-thumbs');let files=[];
