@@ -270,6 +270,8 @@ a{color:#0F4C5C}a:hover{color:#0A3440}
 .rv-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 16px}
 .rv-rm{background:none;border:0;padding:0;min-height:44px;color:#4A5A62;font:500 13.5px/1.2 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .rv-rm:hover,.rv-rm:focus-visible{color:#C2410C}
+.pg-cases{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5;color:#3A4A52}
+.pg-cases li::marker{color:#C2410C}
 </style>
 </head>
 <body>
@@ -374,9 +376,8 @@ a{color:#0F4C5C}a:hover{color:#0A3440}
         <a class="pg-more" href="#about">More about us →</a>
       </div>
       <ul class="ab-list">
-        <li><strong>Patients</strong><span>Bad care, botched procedures or bills you never agreed to</span></li>
-        <li><strong>Vendors and suppliers</strong><span>Doctors and practices that don’t pay what they owe</span></li>
-        <li><strong>Anyone with a grievance</strong><span>Clinics, hospitals, med spas, labs and billing companies</span></li>
+        <li><strong>Patients with a grievance against a doctor</strong><span>Mistreatment, bad outcomes from plastic or general surgery, or poor service and injuries at med spas and laser centers</span></li>
+        <li><strong>Vendors with a grievance against a doctor</strong><span>Unpaid bills, and equipment or supplies that were never paid for</span></li>
       </ul>
     </div>
   </section>
@@ -464,7 +465,7 @@ a{color:#0F4C5C}a:hover{color:#0A3440}
 
       <form id="formulario" style="flex: 1 1 340px; background: #FFFFFF; border: 2px solid #0F4C5C; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
         <h2 style="margin: 0; font-family: Montserrat, sans-serif; font-size: 22px; color: #0F4C5C">Share your experience</h2>
-        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3A4A52">We review every report before it goes live. Your email is never shown.</p>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3A4A52">We publish your experience, your opinion and the outcome you’d like to see. Every report is reviewed before it goes live, and your email is never shown.</p>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Who is your report about?<select id="report-type" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 44px"><option value="patients">Patients</option><option value="vendors">Vendors</option><option value="bill-collectors">Bill collectors</option><option value="general">General grievances</option></select></label>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">What happened?<select id="what-happened" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 44px"><option>Malpractice</option><option>Bad surgery</option><option>Misdiagnosis</option><option>Wrong hospital referral</option><option>Billing or payment fraud</option><option>Fraud against a vendor or supplier</option><option>Debt collection practices</option><option>Defective product or service</option><option>Medications</option><option>Poor treatment</option><option>Other</option></select></label>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Doctor, clinic or business<input id="f-who" type="text" placeholder="e.g. Dr. Last Name or Clinic name" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px"></label>
@@ -477,6 +478,7 @@ a{color:#0F4C5C}a:hover{color:#0A3440}
         <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your rating<span id="f-stars" class="f-stars" role="radiogroup" aria-label="Choose 1 to 5 stars"><button type="button" data-v="1" aria-label="1 star">☆</button><button type="button" data-v="2" aria-label="2 stars">☆</button><button type="button" data-v="3" aria-label="3 stars">☆</button><button type="button" data-v="4" aria-label="4 stars">☆</button><button type="button" data-v="5" aria-label="5 stars">☆</button></span></div>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Title<input type="text" placeholder="Sum up what happened in one sentence" style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; min-height: 24px"></label>
         <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your experience<textarea id="experience" rows="5" placeholder="Tell us what happened, when, and how it affected you. Don’t include diagnoses or other people’s details." style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; font-family: Inter, sans-serif"></textarea></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Your desired outcome<textarea id="f-outcome" rows="3" placeholder="What would make this right? For example a refund, a corrected bill, payment of what you’re owed, or an apology." style="font-size: 15px; padding: 10px; border: 1px solid #CFC4B6; border-radius: 8px; font-family: Inter, sans-serif"></textarea><span class="f-hint">This is shown with your report, so the doctor or business knows what you’re asking for.</span></label>
         <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Evidence photos or documents <span class="f-opt">(optional, up to 6)</span>
           <label class="f-drop" for="f-files"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/><path d="M12 4v12M7 9l5-5 5 5"/></svg><span><strong>Take a photo or add files</strong><br>On your phone you can use the camera or your gallery. Invoices, receipts, consent forms, photos of the place. JPG, PNG or PDF.</span></label>
           <input id="f-files" type="file" accept="image/*,application/pdf" multiple hidden>
@@ -697,9 +699,8 @@ a{color:#0F4C5C}a:hover{color:#0A3440}
     <section class="pg-sec">
       <h2 class="pg-h2">Who we help</h2>
       <div class="pg-grid">
-        <div class="pg-card"><strong>Patients</strong><p>If a doctor, clinic, hospital or med spa gave you unsafe care, botched a procedure, or charged you for something you never agreed to, you can share your experience here.</p></div>
-        <div class="pg-card"><strong>Vendors and suppliers</strong><p>If you sold products or services to a doctor or practice that never paid, or that broke your contract, you can air your grievance here too.</p></div>
-        <div class="pg-card"><strong>Anyone with a healthcare grievance</strong><p>Billing companies, collectors, labs, pharmacies or equipment sellers. If it happened in healthcare and it wasn’t fair, it belongs here.</p></div>
+        <div class="pg-card"><strong>Patients with a grievance against a doctor</strong><p>Share what happened if you went through:</p><ul class="pg-cases"><li>Mistreatment</li><li>A bad outcome from plastic or general surgery</li><li>Poor service or an injury at a med spa or laser center</li></ul></div>
+        <div class="pg-card"><strong>Vendors with a grievance against a doctor</strong><p>Air your grievance if a doctor or practice left you with:</p><ul class="pg-cases"><li>Unpaid bills</li><li>Equipment that was never paid for</li><li>Supplies that were never paid for</li></ul></div>
       </div>
     </section>
     <section class="pg-sec">
